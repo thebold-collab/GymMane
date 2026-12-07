@@ -35,11 +35,11 @@ jobs:
           flutter --version
           xcodebuild -version
 
-      - name: Disable Swift Package Manager
-        run: flutter config --no-enable-swift-package-manager
+      - name: Enable Swift Package Manager
+        run: flutter config --enable-swift-package-manager
 
       - name: Install dependencies
-        run: flutter pub get
+        run: flutter pub get && cd "${PUB_CACHE:-$HOME/.pub-cache}/hosted/pub.dev" && grep '[.]iOS' */*/*/Package.swift && sed -i '' -e 's/"12[.]0"/"13.0"/' -e 's/[.]v12)/.v13)/' */*/*/Package.swift
 
       # No signing certificate lives in this repo: the IPA is unsigned and meant
       # for sideloading (AltStore, Sideloadly, TrollStore…) or for re-signing
